@@ -1,6 +1,6 @@
 {
-    "name": "garces_mobprog",
-    "short_name": "garces_mobprog",
+    "name": "garces_lab1a",
+    "short_name": "garces_lab1a",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
