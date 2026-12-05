@@ -1,10 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
 
+import 'models/profile_model.dart';
 import 'screens/home_screen.dart';
 import 'screens/newsfeed_screen.dart';
 
-void main() => runApp(const GarcesApp());
+void main() {
+  runApp(
+    ChangeNotifierProvider(
+      create: (_) => ProfileModel(),
+      child: const GarcesApp(),
+    ),
+  );
+}
 
 class GarcesApp extends StatelessWidget {
   const GarcesApp({super.key});

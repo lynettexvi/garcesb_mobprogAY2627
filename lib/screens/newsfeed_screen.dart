@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../widgets/newsfeed_card.dart';
+import '../widgets/post_card.dart';
 
 class NewsFeedScreen extends StatelessWidget {
   const NewsFeedScreen({super.key});
@@ -9,36 +9,36 @@ class NewsFeedScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListView(
       children: const [
-        NewsFeedCard(
+        PostCard(
           userName: 'Bianca Lynette Garces',
-          postContent: 'Hey!',
+          postContent: 'hello world',
           numOfLikes: 100,
           numOfComments: 12,
           numOfShares: 2,
           date: 'November 21',
-          profileImage: 'assets/images/avatar.png',
+          profileImage: 'assets/images/IMG_4356.jpg',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'lynette',
-          postContent: 'wow wow wow',
+          postContent: 'cotie baby',
           numOfLikes: 200,
           numOfComments: 42,
           numOfShares: 5,
           hasImage: true,
-          postImage: 'assets/images/sample_post.jpg',
+          postImage: 'assets/images/DSC00006.jpeg',
           profileImage: 'assets/images/avatar.png',
           date: 'November 22',
         ),
-        NewsFeedCard(
-          userName: 'Bianca Lynette Garces',
-          postContent: 'A quiet morning and a fresh cup of coffee.',
+        PostCard(
+          userName: 'Ariana Grande',
+          postContent: 'i luv u.',
           numOfLikes: 86,
           numOfComments: 8,
           numOfShares: 3,
           date: 'November 23',
           profileImage: 'assets/images/avatar.png',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Mia Santos',
           postContent:
               'Finally reached the top! The view was worth every step.',
@@ -50,7 +50,7 @@ class NewsFeedScreen extends StatelessWidget {
           profileImage: 'assets/images/avatar.png',
           date: 'November 24',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Carlo Mendoza',
           postContent: 'Small wins today deserve a big celebration.',
           numOfLikes: 71,
@@ -59,7 +59,7 @@ class NewsFeedScreen extends StatelessWidget {
           date: 'November 24',
           profileImage: 'assets/images/avatar.png',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Alex Rivera',
           postContent: 'Late-night coding session. One feature closer!',
           numOfLikes: 158,
@@ -68,7 +68,7 @@ class NewsFeedScreen extends StatelessWidget {
           date: 'November 25',
           profileImage: 'assets/images/avatar.png',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Sofia Reyes',
           postContent: 'A beautiful day for an afternoon walk.',
           numOfLikes: 245,
@@ -79,7 +79,7 @@ class NewsFeedScreen extends StatelessWidget {
           profileImage: 'assets/images/avatar.png',
           date: 'November 25',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Jasper Cruz',
           postContent:
               'Project presentation complete. Thank you to the whole team!',
@@ -89,7 +89,7 @@ class NewsFeedScreen extends StatelessWidget {
           date: 'November 26',
           profileImage: 'assets/images/avatar.png',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Nina Flores',
           postContent: 'Found the perfect spot to read and unwind.',
           numOfLikes: 97,
@@ -100,7 +100,7 @@ class NewsFeedScreen extends StatelessWidget {
           profileImage: 'assets/images/avatar.png',
           date: 'November 27',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Bianca Lynette Garces',
           postContent:
               'Grateful for the people who make ordinary days special.',

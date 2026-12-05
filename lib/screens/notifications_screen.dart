@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../constants.dart';
-import '../widgets/custom_text.dart';
+import '../widgets/custom_info.dart';
 
 class NotificationsScreen extends StatelessWidget {
   const NotificationsScreen({super.key});
@@ -158,60 +156,13 @@ class NotificationsScreen extends StatelessWidget {
         final notification = _notifications[index];
         final unread = notification['unread'] as bool;
 
-        return Container(
-          color: unread ? FB_PRIMARY.withValues(alpha: 0.07) : Colors.white,
-          child: ListTile(
-            contentPadding: EdgeInsets.symmetric(
-              horizontal: ScreenUtil().setWidth(12),
-              vertical: ScreenUtil().setHeight(4),
-            ),
-            leading: Stack(
-              clipBehavior: Clip.none,
-              children: [
-                const CircleAvatar(
-                  radius: 24,
-                  backgroundImage: AssetImage('assets/images/avatar.png'),
-                ),
-                Positioned(
-                  right: -2,
-                  bottom: -2,
-                  child: CircleAvatar(
-                    radius: 10,
-                    backgroundColor: FB_PRIMARY,
-                    child: Icon(
-                      notification['icon'] as IconData,
-                      size: 11,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            title: RichText(
-              text: TextSpan(
-                style: TextStyle(
-                  color: Colors.black,
-                  fontSize: ScreenUtil().setSp(13),
-                ),
-                children: [
-                  TextSpan(
-                    text: '${notification['name']} ',
-                    style: const TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                  TextSpan(text: notification['text'] as String),
-                ],
-              ),
-            ),
-            subtitle: Padding(
-              padding: EdgeInsets.only(top: ScreenUtil().setHeight(4)),
-              child: CustomFont(
-                text: notification['time'] as String,
-                fontSize: ScreenUtil().setSp(11),
-                color: unread ? FB_PRIMARY : Colors.grey,
-                fontWeight: unread ? FontWeight.bold : FontWeight.normal,
-              ),
-            ),
-          ),
+        return CustomInfo(
+          name: notification['name'] as String,
+          text: notification['text'] as String,
+          time: notification['time'] as String,
+          icon: notification['icon'] as IconData,
+          unread: unread,
+          imageUrl: 'assets/images/avatar.png',
         );
       },
     );
