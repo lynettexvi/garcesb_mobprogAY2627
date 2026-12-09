@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class CustomInfo extends StatelessWidget {
+class CustomInformation extends StatelessWidget {
   final String name;
   final String text;
   final String time;
@@ -8,7 +8,7 @@ class CustomInfo extends StatelessWidget {
   final bool unread;
   final String? imageUrl;
 
-  const CustomInfo({
+  const CustomInformation({
     super.key,
     required this.name,
     required this.text,
@@ -19,26 +19,38 @@ class CustomInfo extends StatelessWidget {
   });
 
   Widget _buildAvatar() {
-    final fallback = CircleAvatar(
-      radius: 24,
-      backgroundColor: Colors.grey[300],
-      child: Icon(Icons.person, color: Colors.grey[700]),
-    );
-    if (imageUrl == null || imageUrl!.trim().isEmpty) return fallback;
-    if (imageUrl!.startsWith('http')) {
-      return CircleAvatar(
-        radius: 24,
-        backgroundImage: NetworkImage(imageUrl!),
-        onBackgroundImageError: (_, _) {},
-        child: null,
-      );
+    if (imageUrl == null || imageUrl!.trim().isEmpty) {
+      return _fallbackAvatar();
     }
+
+    final image = imageUrl!.startsWith('http')
+        ? Image.network(
+            imageUrl!,
+            fit: BoxFit.cover,
+            errorBuilder: (_, _, _) => _fallbackIcon(),
+          )
+        : Image.asset(
+            imageUrl!,
+            fit: BoxFit.cover,
+            errorBuilder: (_, _, _) => _fallbackIcon(),
+          );
     return CircleAvatar(
       radius: 24,
-      backgroundImage: AssetImage(imageUrl!),
-      onBackgroundImageError: (_, _) {},
-      child: null,
+      backgroundColor: Colors.grey[300],
+      child: ClipOval(child: SizedBox.expand(child: image)),
     );
+  }
+
+  Widget _fallbackAvatar() {
+    return CircleAvatar(
+      radius: 24,
+      backgroundColor: Colors.grey[300],
+      child: _fallbackIcon(),
+    );
+  }
+
+  Widget _fallbackIcon() {
+    return Icon(Icons.person, color: Colors.grey[700]);
   }
 
   @override

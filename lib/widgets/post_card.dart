@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../constants.dart';
+import '../screens/detail_screen.dart';
 import 'custom_text.dart';
 
 class PostCard extends StatelessWidget {
@@ -91,90 +92,115 @@ class PostCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       margin: EdgeInsets.all(ScreenUtil().setSp(10)),
-      child: Padding(
-        padding: EdgeInsets.all(ScreenUtil().setSp(10)),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                _buildProfileImage(),
-                SizedBox(width: ScreenUtil().setWidth(10)),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(ScreenUtil().setSp(4)),
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute<void>(
+              builder: (context) => DetailScreen(
+                userName: userName,
+                postContent: postContent,
+                date: date,
+                numOfLikes: numOfLikes,
+                numOfComments: numOfComments,
+                numOfShares: numOfShares,
+                hasImage: hasImage,
+                postImage: postImage,
+                profileImage: profileImage,
+              ),
+            ),
+          );
+        },
+        child: Padding(
+          padding: EdgeInsets.all(ScreenUtil().setSp(10)),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  _buildProfileImage(),
+                  SizedBox(width: ScreenUtil().setWidth(10)),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        CustomFont(
+                          text: userName,
+                          fontSize: ScreenUtil().setSp(15),
+                          color: Colors.black,
+                          fontWeight: FontWeight.bold,
+                        ),
+                        Row(
+                          children: [
+                            CustomFont(
+                              text: date,
+                              fontSize: ScreenUtil().setSp(12),
+                              color: Colors.grey,
+                            ),
+                            SizedBox(width: ScreenUtil().setWidth(3)),
+                            Icon(
+                              Icons.public,
+                              color: Colors.grey,
+                              size: ScreenUtil().setSp(15),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Icon(Icons.more_horiz),
+                ],
+              ),
+              SizedBox(height: ScreenUtil().setHeight(8)),
+              CustomFont(
+                text: postContent,
+                fontSize: ScreenUtil().setSp(12),
+                color: Colors.black,
+              ),
+              SizedBox(height: ScreenUtil().setHeight(8)),
+              _buildPostImage(),
+              SizedBox(height: ScreenUtil().setHeight(10)),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
                     children: [
-                      CustomFont(
-                        text: userName,
-                        fontSize: ScreenUtil().setSp(15),
-                        color: Colors.black,
-                        fontWeight: FontWeight.bold,
+                      Icon(
+                        Icons.thumb_up,
+                        size: ScreenUtil().setSp(14),
+                        color: FB_PRIMARY,
                       ),
-                      Row(
-                        children: [
-                          CustomFont(
-                            text: date,
-                            fontSize: ScreenUtil().setSp(12),
-                            color: Colors.grey,
-                          ),
-                          SizedBox(width: ScreenUtil().setWidth(3)),
-                          Icon(
-                            Icons.public,
-                            color: Colors.grey,
-                            size: ScreenUtil().setSp(15),
-                          ),
-                        ],
+                      SizedBox(width: ScreenUtil().setWidth(4)),
+                      CustomFont(
+                        text: numOfLikes.toString(),
+                        fontSize: ScreenUtil().setSp(12),
+                        color: Colors.grey[700]!,
                       ),
                     ],
                   ),
-                ),
-                const Icon(Icons.more_horiz),
-              ],
-            ),
-            SizedBox(height: ScreenUtil().setHeight(8)),
-            CustomFont(
-              text: postContent,
-              fontSize: ScreenUtil().setSp(12),
-              color: Colors.black,
-            ),
-            SizedBox(height: ScreenUtil().setHeight(8)),
-            _buildPostImage(),
-            SizedBox(height: ScreenUtil().setHeight(10)),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(
-                  children: [
-                    Icon(
-                      Icons.thumb_up,
-                      size: ScreenUtil().setSp(14),
-                      color: FB_PRIMARY,
-                    ),
-                    SizedBox(width: ScreenUtil().setWidth(4)),
-                    CustomFont(
-                      text: numOfLikes.toString(),
-                      fontSize: ScreenUtil().setSp(12),
-                      color: Colors.grey[700]!,
-                    ),
-                  ],
-                ),
-                CustomFont(
-                  text: '$numOfComments Comments  $numOfShares Shares',
-                  fontSize: ScreenUtil().setSp(12),
-                  color: Colors.grey[700]!,
-                ),
-              ],
-            ),
-            const Divider(),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                _buildActionButton(Icons.thumb_up_alt_outlined, 'Like', () {}),
-                _buildActionButton(Icons.comment_outlined, 'Comment', () {}),
-                _buildActionButton(Icons.redo_outlined, 'Share', () {}),
-              ],
-            ),
-          ],
+                  CustomFont(
+                    text: '$numOfComments Comments  $numOfShares Shares',
+                    fontSize: ScreenUtil().setSp(12),
+                    color: Colors.grey[700]!,
+                  ),
+                ],
+              ),
+              const Divider(),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  _buildActionButton(
+                    Icons.thumb_up_alt_outlined,
+                    'Like',
+                    () {},
+                  ),
+                  _buildActionButton(Icons.comment_outlined, 'Comment', () {}),
+                  _buildActionButton(Icons.redo_outlined, 'Share', () {}),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

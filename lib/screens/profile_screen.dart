@@ -13,10 +13,10 @@ class ProfileScreen extends StatelessWidget {
 
   static const _photos = <String>[
     'assets/images/DSC00006.jpeg',
-    'assets/images/IMG_4356.jpg',
+    'assets/images/6c93e601-9929-4afc-bb75-15562fd417e9.jpeg',
     'assets/images/IMG_0005.JPG',
-    'assets/images/sample_post.jpg',
-    'assets/images/avatar.png',
+    'assets/images/632234287_122234109092331861_4150822439032322997_n.jpg',
+    'assets/images/608857043_1633360754318737_5978868880730156711_n.jpg',
   ];
 
   @override
@@ -56,7 +56,7 @@ class ProfileScreen extends StatelessWidget {
               width: double.infinity,
               color: Colors.grey[300],
               child: Image.asset(
-                'assets/images/sample_post.jpg',
+                'assets/images/632234287_122234109092331861_4150822439032322997_n.jpg',
                 fit: BoxFit.cover,
                 errorBuilder: (_, _, _) => const ColoredBox(
                   color: Color(0xFFCCD6E0),
@@ -73,7 +73,7 @@ class ProfileScreen extends StatelessWidget {
                     backgroundColor: Colors.white,
                     child: CircleAvatar(
                       radius: 44,
-                      backgroundImage: AssetImage('assets/images/avatar.png'),
+                      backgroundImage: AssetImage('assets/images/4-up on 1-15-26 at 7.44 PM #9 (compiled).jpg'),
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -185,14 +185,14 @@ class _PostsTab extends StatelessWidget {
           children: [
             PostCard(
               userName: profile.profileName,
-              postContent: 'A new chapter, new goals, and lots of gratitude.',
-              date: 'December 5',
+              postContent: 'A new chapter !',
+              date: 'Semptember 16',
               numOfLikes: 286,
               numOfComments: 35,
               numOfShares: 12,
               hasImage: true,
-              postImage: 'assets/images/IMG_4356.jpg',
-              profileImage: 'assets/images/avatar.png',
+              postImage: 'assets/images/608857043_1633360754318737_5978868880730156711_n.jpg',
+              profileImage: 'assets/images/4-up on 1-15-26 at 7.44 PM #9 (compiled).jpg',
             ),
             PostCard(
               userName: profile.profileName,
@@ -201,7 +201,7 @@ class _PostsTab extends StatelessWidget {
               numOfLikes: 144,
               numOfComments: 18,
               numOfShares: 6,
-              profileImage: 'assets/images/avatar.png',
+              profileImage: 'assets/images/4-up on 1-15-26 at 7.44 PM #9 (compiled).jpg',
             ),
           ],
         );

@@ -7,42 +7,42 @@ class NotificationsScreen extends StatelessWidget {
 
   static const _notifications = <Map<String, Object>>[
     {
-      'name': 'Mia Santos',
+      'name': 'Gabriela Marie Marcelo',
       'text': 'liked your post.',
       'time': '2m',
       'icon': Icons.thumb_up,
       'unread': true,
     },
     {
-      'name': 'Carlo Mendoza',
+      'name': 'Ronñeil Sularte',
       'text': 'commented: “Great work!”',
       'time': '5m',
       'icon': Icons.comment,
       'unread': true,
     },
     {
-      'name': 'Sofia Reyes',
+      'name': 'Leiana',
       'text': 'sent you a friend request.',
       'time': '12m',
       'icon': Icons.person_add,
       'unread': true,
     },
     {
-      'name': 'Alex Rivera',
+      'name': 'Ian Manalo',
       'text': 'shared your photo.',
       'time': '18m',
       'icon': Icons.share,
       'unread': false,
     },
     {
-      'name': 'Jasper Cruz',
+      'name': 'Mark Justin Elizarde',
       'text': 'reacted to your story.',
       'time': '25m',
       'icon': Icons.favorite,
       'unread': true,
     },
     {
-      'name': 'Nina Flores',
+      'name': 'Ez Jey',
       'text': 'mentioned you in a comment.',
       'time': '32m',
       'icon': Icons.alternate_email,
@@ -156,13 +156,13 @@ class NotificationsScreen extends StatelessWidget {
         final notification = _notifications[index];
         final unread = notification['unread'] as bool;
 
-        return CustomInfo(
+        return CustomInformation(
           name: notification['name'] as String,
           text: notification['text'] as String,
           time: notification['time'] as String,
           icon: notification['icon'] as IconData,
           unread: unread,
-          imageUrl: 'assets/images/avatar.png',
+          imageUrl: 'assets/images/images.png',
         );
       },
     );
